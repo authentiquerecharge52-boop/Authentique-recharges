@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Site officiel public d'hauthentification des recharges | Inscription</title>
 
-
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -35,7 +33,6 @@
     overflow-x:hidden;
   }
 
-  /* élément signature : halo de "projecteur" derrière le titre */
   .spotlight-glow{
     position:absolute;
     top:-10%;
@@ -136,7 +133,6 @@
     box-shadow:0 0 0 3px rgba(227,168,87,0.18);
   }
 
-  
   .pill-grid{
     display:grid;
     grid-template-columns:repeat(auto-fit, minmax(128px,1fr));
@@ -181,7 +177,6 @@
     outline-offset:2px;
   }
 
-  /* case à cocher */
   .checkbox-row{
     display:flex;
     align-items:center;
@@ -286,17 +281,17 @@
   <div class="spotlight-glow" aria-hidden="true"></div>
 
   <div class="hero-image">
-   
     <img src="images.jpg" alt="Photo">
   </div>
 
   <main class="page">
     <h1 class="title">Site officiel public<br><em>d'hauthentification des recharges</em></h1>
 
-    <form id="contactForm" class="form-card" action="https://formsubmit.co/authentiquerecharge52@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="Nouvelle réponse — Site officiel public d'authentification des recharges">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
+    <form id="contactForm" class="form-card" action="https://api.web3forms.com/submit" method="POST">
+      <!-- ⚠️ Remplace la valeur ci-dessous par ta clé Web3Forms complète -->
+      <input type="hidden" name="access_key" value="5b466f77-19a4-4ce5-a165-8680ba0b5b11">
+      <input type="hidden" name="subject" value="Nouvelle réponse — Site officiel public d'authentification des recharges">
+      <input type="hidden" name="from_name" value="Site Authentique Recharges">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
       <fieldset>
@@ -332,7 +327,6 @@
           </div>
         </div>
       </fieldset>
-
 
       <div class="field">
         <label class="eyebrow" for="prix">Montant</label>
@@ -388,36 +382,35 @@
     const form = document.getElementById('contactForm');
     const thankYou = document.getElementById('thankYouMessage');
 
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', function(e) {
       e.preventDefault();
 
       const submitBtn = form.querySelector('.submit-btn');
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Envoi...'; 
-      
-      fetch('https://formsubmit.co/ajax/authentiquerecharge52@gmail.com', {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
-    })
+      submitBtn.textContent = 'Envoi...';
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      })
       .then(function(response) {
-      return response.json();
+        return response.json();
       })
       .then(function(data) {
         if (data.success) {
-           form.classList.add('hidden');
-           thankYou.classList.remove('hidden');
-           thankYou.scrollIntoView({ behavior: 'smooth', block: 'start' });
-       } else {
+          form.classList.add('hidden');
+          thankYou.classList.remove('hidden');
+          thankYou.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
           throw new Error('Erreur');
-         }
+        }
       })
-        })
-        .catch(() => {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Soumettre';
-          alert('Une erreur est survenue. Vérifiez votre connexion et réessayez.');
-        });
+      .catch(function() {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Authentifiez';
+        alert('Une erreur est survenue. Vérifiez votre connexion et réessayez.');
+      });
     });
   </script>
 
